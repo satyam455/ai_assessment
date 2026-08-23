@@ -12,8 +12,10 @@ from app.data.db import connect, init_db
 from app.data.repositories import commit_escalation
 
 
+# Browsers send Origin with no trailing slash, so normalise here instead of
+# depending on whoever fills in CORS_ORIGINS.
 ALLOWED_ORIGINS = [
-    origin.strip()
+    origin.strip().rstrip("/")
     for origin in os.getenv(
         "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
     ).split(",")
